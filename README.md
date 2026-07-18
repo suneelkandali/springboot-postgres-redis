@@ -1,4 +1,4 @@
-# Spring Boot Postgres + Redis POC
+# Spring Boot Postgres Redis POC
 
 This repository contains a Spring Boot microservice that stores employee data in PostgreSQL and caches read requests in Redis. The application runs in Docker using `docker-compose` to start three services:
 
