@@ -1,0 +1,40 @@
+# Maven target directory
+/target/
+
+# IntelliJ IDEA
+/.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# MacOS
+.DS_Store
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+
+# Docker
+docker-compose.override.yml
+*.env
+
+# Local build artifacts
+/mvnw
+/mvnw.cmd
+
+# Spring Boot Devtools
+spring-boot-devtools.jar
+
+# OS generated files
+Thumbs.db
+
+# Docker volumes and local IDE caches
+**/tmp/
+
+# Ignore local database files
+*.db

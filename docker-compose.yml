@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  # 1. PostgreSQL Database Service
+  postgres-db:
+    image: postgres:15-alpine
+    container_name: employee-postgres
+    environment:
+      POSTGRES_DB: employee_db
+      POSTGRES_USER: postgres_user
+      POSTGRES_PASSWORD: postgres_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres_user -d employee_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # 2. Redis Cache Service
+  redis-cache:
+    image: redis:7-alpine
+    container_name: employee-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # 3. Spring Boot Application Service
+  employee-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: employee-springboot-app
+    ports:
+      - "8080:8080"
+    environment:
+      # Overriding Spring Boot application.properties using environment variables
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/employee_db
+      SPRING_DATASOURCE_USERNAME: postgres_user
+      SPRING_DATASOURCE_PASSWORD: postgres_password
+      SPRING_DATA_REDIS_HOST: redis-cache
+      SPRING_DATA_REDIS_PORT: 6379
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+      redis-cache:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  redis_data:
