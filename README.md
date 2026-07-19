@@ -1,12 +1,14 @@
 # Spring Boot Postgres Redis POC
 
-This repository contains a Spring Boot microservice that stores employee data in PostgreSQL and caches read requests in Redis. The application runs in Docker using `docker-compose` to start three services:
+This repository contains a Spring Boot microservice that stores employee data in PostgreSQL and caches read requests in Redis. After cloning the repo, you can run the full application locally with Docker Compose, using PostgreSQL for persistence and Redis for fast read-through caching.
+
+The project starts three services locally:
 
 - PostgreSQL as the persistent relational database
 - Redis as the distributed cache for employee lookups
 - Spring Boot app providing REST APIs for employee CRUD operations
 
-The cache is configured so that `GET /api/employees/{id}` uses Redis before querying Postgres, reducing repeated database reads and improving response speed.
+The application is designed so that `GET /api/employees/{id}` checks Redis first, then falls back to Postgres when needed, reducing repeated database reads and improving response speed.
 
 ## Project structure
 
@@ -23,6 +25,8 @@ The cache is configured so that `GET /api/employees/{id}` uses Redis before quer
 - `src/main/resources/application.properties` - Spring Boot config
 
 ## Prerequisites
+
+These instructions are written for a Mac laptop.
 
 - macOS
 - Docker Desktop
@@ -48,10 +52,11 @@ open -a "RedisInsight"
 
 ## Run locally with Docker Compose
 
-1. Open a terminal and go to the project directory:
+1. Clone the repository and change into the project directory:
 
 ```bash
-cd "/Users/suneelkandali/Documents/Suneel/Training/Spring Boot/springboot-postgres-redis-poc"
+git clone <repo-url>
+cd springboot-postgres-redis-poc
 ```
 
 2. If you have a local Redis server running on port `6379`, stop it first so Docker can bind the container port safely:
